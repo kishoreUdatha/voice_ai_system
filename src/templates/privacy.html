@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Voice AI Database</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .privacy-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 48px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: #1a202c;
+            margin: 0 0 12px 0;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .content h2 {
+            font-size: 24px;
+            color: #2d3748;
+            margin: 32px 0 16px 0;
+            padding-top: 16px;
+        }
+
+        .content h3 {
+            font-size: 18px;
+            color: #4a5568;
+            margin: 24px 0 12px 0;
+        }
+
+        .content p {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .content ul {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .content li {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 24px;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: #764ba2;
+            gap: 12px;
+        }
+
+        .contact-box {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-top: 32px;
+            border-radius: 8px;
+        }
+
+        .contact-box p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .privacy-container {
+                padding: 32px 24px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="privacy-container">
+        <a href="/" class="back-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Home
+        </a>
+
+        <div class="header">
+            <h1>Privacy Policy</h1>
+            <p>Last updated: {{ now().strftime('%B %d, %Y') }}</p>
+        </div>
+
+        <div class="content">
+            <h2>1. Introduction</h2>
+            <p>Welcome to Voice AI Database ("we," "our," or "us"). We respect your privacy and are committed to protecting your personal data. This privacy policy explains how we collect, use, and safeguard your information when you use our service.</p>
+
+            <h2>2. Information We Collect</h2>
+
+            <h3>2.1 Information You Provide</h3>
+            <ul>
+                <li><strong>Account Information:</strong> Username, email address, and password</li>
+                <li><strong>Database Connections:</strong> Database connection strings and credentials (encrypted)</li>
+                <li><strong>Queries:</strong> Natural language queries and SQL queries you execute</li>
+                <li><strong>Payment Information:</strong> Processed securely through Stripe (we never store full card details)</li>
+            </ul>
+
+            <h3>2.2 Automatically Collected Information</h3>
+            <ul>
+                <li><strong>Usage Data:</strong> Features used, query history, and session duration</li>
+                <li><strong>Device Information:</strong> Browser type, IP address, and operating system</li>
+                <li><strong>Cookies:</strong> Session cookies for authentication and preferences</li>
+            </ul>
+
+            <h2>3. How We Use Your Information</h2>
+            <p>We use the collected information for:</p>
+            <ul>
+                <li>Providing and maintaining our service</li>
+                <li>Processing your queries and generating SQL</li>
+                <li>Managing your account and subscription</li>
+                <li>Improving our AI models and service quality</li>
+                <li>Sending important updates and notifications</li>
+                <li>Detecting and preventing fraud or abuse</li>
+            </ul>
+
+            <h2>4. Data Security</h2>
+            <p>We implement industry-standard security measures to protect your data:</p>
+            <ul>
+                <li>All data transmission is encrypted using TLS/SSL</li>
+                <li>Passwords are hashed using bcrypt</li>
+                <li>Database credentials are encrypted at rest</li>
+                <li>Regular security audits and updates</li>
+                <li>Access controls and authentication mechanisms</li>
+            </ul>
+
+            <h2>5. Data Sharing and Disclosure</h2>
+            <p>We do not sell your personal data. We may share information with:</p>
+            <ul>
+                <li><strong>Service Providers:</strong> Stripe for payment processing, hosting providers</li>
+                <li><strong>Legal Requirements:</strong> When required by law or to protect our rights</li>
+                <li><strong>Business Transfers:</strong> In case of merger or acquisition</li>
+            </ul>
+
+            <h2>6. Your Rights</h2>
+            <p>You have the right to:</p>
+            <ul>
+                <li>Access your personal data</li>
+                <li>Correct inaccurate data</li>
+                <li>Request deletion of your data</li>
+                <li>Export your data</li>
+                <li>Opt-out of marketing communications</li>
+                <li>Object to automated decision-making</li>
+            </ul>
+
+            <h2>7. Data Retention</h2>
+            <p>We retain your data for as long as your account is active or as needed to provide services. Query history is retained for 90 days by default. You can request deletion of your data at any time.</p>
+
+            <h2>8. Third-Party Services</h2>
+            <p>Our service integrates with:</p>
+            <ul>
+                <li><strong>Stripe:</strong> Payment processing (see Stripe's privacy policy)</li>
+                <li><strong>AI Providers:</strong> For natural language processing (data anonymized)</li>
+            </ul>
+
+            <h2>9. Children's Privacy</h2>
+            <p>Our service is not intended for users under 13 years of age. We do not knowingly collect information from children.</p>
+
+            <h2>10. International Data Transfers</h2>
+            <p>Your data may be transferred to and processed in countries outside your residence. We ensure appropriate safeguards are in place for such transfers.</p>
+
+            <h2>11. Changes to This Policy</h2>
+            <p>We may update this privacy policy from time to time. We will notify you of significant changes via email or through our service.</p>
+
+            <h2>12. California Privacy Rights (CCPA)</h2>
+            <p>California residents have additional rights under the CCPA, including the right to know what personal information is collected and the right to opt-out of sale (note: we do not sell personal information).</p>
+
+            <h2>13. GDPR Compliance</h2>
+            <p>For EU users, we comply with GDPR requirements, including lawful basis for processing, data protection principles, and your rights as a data subject.</p>
+
+            <div class="contact-box">
+                <h3 style="margin-top: 0;">Contact Us</h3>
+                <p>If you have questions about this privacy policy or want to exercise your rights, please contact us at:</p>
+                <p><strong>Email:</strong> privacy@voiceaidatabase.com</p>
+                <p><strong>Address:</strong> [Your Company Address]</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

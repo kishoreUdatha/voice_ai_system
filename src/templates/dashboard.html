@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice AI Database - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <button class="menu-toggle" id="menuToggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <div class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                </svg>
+                <span>Voice AI Database</span>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="app-title">
+                <h2>Voice AI Database System</h2>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <!-- Subscription Widget -->
+            <div class="subscription-widget" id="subscriptionWidget" style="margin-right: 20px;">
+                <a href="/pricing" class="subscription-link" title="View Plans">
+                    <div class="subscription-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                        </svg>
+                        <span id="currentPlanName">Free</span>
+                    </div>
+                    <div class="usage-bar-mini" id="usageBarMini" style="display: none;">
+                        <div class="usage-fill" id="usageFill" style="width: 0%;"></div>
+                    </div>
+                    <small id="usageText" style="font-size: 0.75em; color: #718096;"></small>
+                </a>
+            </div>
+
+            <div class="user-profile-section">
+                <div class="user-info">
+                    <div class="user-avatar-small">
+                        <span id="userInitials">U</span>
+                    </div>
+                    <div class="user-details">
+                        <strong id="userName">User</strong>
+                        <small id="userEmail">user@example.com</small>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn" title="Logout">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Minimal Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                    <span class="sidebar-title">Voice AI</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="home" data-tooltip="Home">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                    <span class="nav-text">Home</span>
+                </a>
+                <a href="#" class="nav-item" data-section="databases" data-tooltip="Databases">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                    </svg>
+                    <span class="nav-text">Databases</span>
+                </a>
+                <a href="#" class="nav-item" data-section="library" data-tooltip="Library">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <span class="nav-text">Library</span>
+                </a>
+                <a href="#" class="nav-item" data-section="dashboards" data-tooltip="Dashboards">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="9"></rect>
+                        <rect x="14" y="3" width="7" height="5"></rect>
+                        <rect x="14" y="12" width="7" height="9"></rect>
+                        <rect x="3" y="16" width="7" height="5"></rect>
+                    </svg>
+                    <span class="nav-text">Dashboards</span>
+                </a>
+                <a href="#" class="nav-item" data-section="schedules" data-tooltip="Schedules">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span class="nav-text">Schedules</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings" data-tooltip="Settings">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span class="nav-text">Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" data-tooltip="Collapse sidebar">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"></line>
+                        <polyline points="12 19 5 12 12 5"></polyline>
+                    </svg>
+                    <span class="nav-text">Collapse</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Section (Query Builder) -->
+            <section class="content-section active" id="homeSection">
+                <!-- Query Section -->
+                <div class="query-card">
+                <div class="query-header">
+                    <div class="query-header-left">
+                        <h2>Ask Your Database</h2>
+                        <div class="query-mode-toggle">
+                            <button class="mode-btn active" data-mode="natural" id="naturalModeBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                                </svg>
+                                AI Query
+                            </button>
+                            <button class="mode-btn" data-mode="sql" id="sqlModeBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                                Raw SQL
+                            </button>
+                            <button class="mode-btn" data-mode="visual" id="visualModeBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg>
+                                Visual Builder
+                            </button>
+                        </div>
+                    </div>
+                    <div class="query-header-right">
+                        <div class="connection-selector-inline">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                            <select id="connectionSelect" class="connection-select">
+                                <option value="">Default Database</option>
+                            </select>
+                        </div>
+                        <div class="query-actions">
+                            <button class="btn-secondary-sm" id="voiceBtn" title="Voice Input">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                                </svg>
+                            </button>
+                            <button class="btn-secondary-sm" id="clearBtn" title="Clear">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Mode Hint -->
+                <div class="ai-mode-hint" id="aiModeHint">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                    </svg>
+                    <span>AI-powered query generation enabled. Ask your question in plain English!</span>
+                </div>
+
+                <div class="query-input-container">
+                    <textarea id="queryInput"
+                              placeholder="Type your question in natural language, e.g., 'Show me all users from last month'"
+                              rows="3"></textarea>
+                    <div class="query-button-group">
+                        <button class="btn-ai" id="generateSqlBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                            </svg>
+                            Generate SQL
+                        </button>
+                        <button class="btn-query" id="executeBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            <span id="executeBtnText">Execute Query</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Visual Query Builder -->
+                <div class="visual-query-builder" id="visualQueryBuilder" style="display: none;">
+                    <div class="visual-builder-layout">
+                        <!-- Left: Tables Panel -->
+                        <div class="vqb-tables-panel">
+                            <div class="vqb-panel-header">
+                                <h3>Tables & Columns</h3>
+                                <button class="btn-icon-sm" id="refreshVQBTables" title="Refresh">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="vqb-search">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                                <input type="text" id="vqbSearchInput" placeholder="Search tables...">
+                            </div>
+                            <div class="vqb-tables-list" id="vqbTablesList">
+                                <div class="vqb-empty-state">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                        <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                        <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                    </svg>
+                                    <p>Select a connection to view tables</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Query Builder -->
+                        <div class="vqb-builder-panel">
+                            <div class="vqb-builder-header">
+                                <h3>Query Builder</h3>
+                                <div class="vqb-header-actions">
+                                    <button class="btn-secondary-sm" id="clearVQB">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                        </svg>
+                                        Clear All
+                                    </button>
+                                    <button class="btn-query" id="executeVQB">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                        </svg>
+                                        Execute Query
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="vqb-sections">
+                                <!-- SELECT Section -->
+                                <div class="vqb-section">
+                                    <div class="vqb-section-header">
+                                        <div class="vqb-section-title">
+                                            <span class="vqb-keyword">SELECT</span>
+                                            <span class="vqb-hint">Drag columns here</span>
+                                        </div>
+                                        <button class="btn-icon-xs vqb-select-all" id="selectAllColumns" title="Select All">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="vqb-drop-zone" id="selectDropZone" data-zone="select">
+                                        <div class="vqb-placeholder">
+                                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                                <line x1="12" y1="8" x2="12" y2="16"></line>
+                                                <line x1="8" y1="12" x2="16" y2="12"></line>
+                                            </svg>
+                                            <p>Drag columns here to select them</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- FROM Section (Auto-filled) -->
+                                <div class="vqb-section">
+                                    <div class="vqb-section-header">
+                                        <div class="vqb-section-title">
+                                            <span class="vqb-keyword">FROM</span>
+                                            <span class="vqb-hint">Auto-detected</span>
+                                        </div>
+                                    </div>
+                                    <div class="vqb-from-display" id="fromDisplay">
+                                        <span class="vqb-from-empty">No table selected</span>
+                                    </div>
+                                </div>
+
+                                <!-- WHERE Section -->
+                                <div class="vqb-section">
+                                    <div class="vqb-section-header">
+                                        <div class="vqb-section-title">
+                                            <span class="vqb-keyword">WHERE</span>
+                                            <span class="vqb-hint">Drag to filter</span>
+                                        </div>
+                                        <button class="btn-icon-xs" id="addWhereCondition" title="Add Condition">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="vqb-drop-zone" id="whereDropZone" data-zone="where">
+                                        <div class="vqb-placeholder">
+                                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                <line x1="4" y1="21" x2="4" y2="14"></line>
+                                                <line x1="4" y1="10" x2="4" y2="3"></line>
+                                                <line x1="12" y1="21" x2="12" y2="12"></line>
+                                                <line x1="12" y1="8" x2="12" y2="3"></line>
+                                                <line x1="20" y1="21" x2="20" y2="16"></line>
+                                                <line x1="20" y1="12" x2="20" y2="3"></line>
+                                                <line x1="1" y1="14" x2="7" y2="14"></line>
+                                                <line x1="9" y1="8" x2="15" y2="8"></line>
+                                                <line x1="17" y1="16" x2="23" y2="16"></line>
+                                            </svg>
+                                            <p>Drag columns to add conditions</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ORDER BY Section -->
+                                <div class="vqb-section">
+                                    <div class="vqb-section-header">
+                                        <div class="vqb-section-title">
+                                            <span class="vqb-keyword">ORDER BY</span>
+                                            <span class="vqb-hint">Drag to sort</span>
+                                        </div>
+                                    </div>
+                                    <div class="vqb-drop-zone" id="orderByDropZone" data-zone="orderby">
+                                        <div class="vqb-placeholder">
+                                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                                <polyline points="19 12 12 19 5 12"></polyline>
+                                            </svg>
+                                            <p>Drag columns to sort results</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- LIMIT Section -->
+                                <div class="vqb-section vqb-section-compact">
+                                    <div class="vqb-section-header">
+                                        <div class="vqb-section-title">
+                                            <span class="vqb-keyword">LIMIT</span>
+                                        </div>
+                                    </div>
+                                    <input type="number" id="limitInput" class="vqb-limit-input" placeholder="100" value="100" min="1" max="10000">
+                                </div>
+
+                                <!-- Generated SQL Preview -->
+                                <div class="vqb-sql-preview">
+                                    <div class="vqb-sql-header">
+                                        <span>Generated SQL:</span>
+                                        <button class="btn-icon-sm" id="copyVQBSql" title="Copy SQL">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <code id="vqbSqlCode">SELECT * FROM table LIMIT 100</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sqlPreview" class="sql-preview" style="display: none;">
+                    <div class="sql-header">
+                        <span>Generated SQL:</span>
+                        <button class="btn-icon-sm" id="copySqlBtn" title="Copy SQL">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <code id="sqlCode"></code>
+                </div>
+
+                <!-- Query Templates Section -->
+                <div class="query-templates-section" id="queryTemplatesSection">
+                    <div class="templates-header">
+                        <div class="templates-header-left">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            <h3>Query Templates</h3>
+                            <span class="templates-badge" id="templateCount">Loading...</span>
+                        </div>
+                        <div class="templates-header-right">
+                            <button class="btn-icon-sm" id="refreshTemplates" title="Refresh Templates">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                </svg>
+                            </button>
+                            <button class="btn-icon-sm" id="toggleTemplates" title="Collapse/Expand">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron-down">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="templates-body" id="templatesBody">
+                        <!-- Search Bar -->
+                        <div class="templates-search">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input type="text" id="templateSearchInput" placeholder="Search templates..." class="templates-search-input">
+                        </div>
+
+                        <!-- Category Tabs -->
+                        <div class="templates-categories" id="templateCategories">
+                            <button class="category-tab active" data-category="all">All</button>
+                            <button class="category-tab" data-category="analytics">Analytics</button>
+                            <button class="category-tab" data-category="customers">Customers</button>
+                            <button class="category-tab" data-category="inventory">Inventory</button>
+                            <button class="category-tab" data-category="operations">Operations</button>
+                            <button class="category-tab" data-category="finance">Finance</button>
+                        </div>
+
+                        <!-- Templates Grid -->
+                        <div class="templates-grid" id="templatesGrid">
+                            <!-- Templates will be loaded here dynamically -->
+                            <div class="templates-loading">
+                                <div class="spinner"></div>
+                                <p>Loading templates...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <div class="results-info">
+                        <h3>Query Results</h3>
+                        <span class="results-count" id="resultsCount">0 rows</span>
+                        <span class="results-time" id="resultsTime">0.00s</span>
+                    </div>
+                    <div class="results-actions">
+                        <!-- Visualize Dropdown -->
+                        <div class="dropdown">
+                            <button class="btn-secondary-sm dropdown-btn" id="visualizeDropdownBtn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="20" x2="12" y2="10"></line>
+                                    <line x1="18" y1="20" x2="18" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="16"></line>
+                                </svg>
+                                Visualize
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 4px;">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div class="dropdown-menu">
+                                <button class="dropdown-item" data-action="bar-chart">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="20" x2="12" y2="10"></line>
+                                        <line x1="18" y1="20" x2="18" y2="4"></line>
+                                        <line x1="6" y1="20" x2="6" y2="16"></line>
+                                    </svg>
+                                    Bar Chart
+                                </button>
+                                <button class="dropdown-item" data-action="pie-chart">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                                        <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                                    </svg>
+                                    Pie Chart
+                                </button>
+                                <button class="dropdown-item" data-action="line-chart">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                    </svg>
+                                    Line Chart
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Save Button (Standalone) -->
+                        <button class="btn-secondary-sm" id="saveQueryBtn" title="Save Query">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            Save
+                        </button>
+
+                        <!-- Share Button -->
+                        <button class="btn-secondary-sm" id="shareResultsBtn" title="Share Results">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                            Share
+                        </button>
+
+                        <!-- Export Dropdown -->
+                        <div class="dropdown">
+                            <button class="btn-secondary-sm dropdown-btn" id="exportDropdownBtn">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Export
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: 4px;">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div class="dropdown-menu">
+                                <button class="dropdown-item" data-action="export-csv">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                    </svg>
+                                    CSV
+                                </button>
+                                <button class="dropdown-item" data-action="export-json">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                    </svg>
+                                    JSON
+                                </button>
+                                <button class="dropdown-item" data-action="export-excel">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                    </svg>
+                                    Excel
+                                </button>
+                                <button class="dropdown-item" data-action="export-sql">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                    </svg>
+                                    SQL
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-table-container">
+                    <table class="results-table" id="resultsTable">
+                        <thead id="resultsTableHead"></thead>
+                        <tbody id="resultsTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Visualization Modal (Full-screen overlay) -->
+                <div id="vizModal" class="viz-modal" style="display: none;">
+                    <div class="viz-modal-backdrop" id="vizModalBackdrop"></div>
+                    <div class="viz-modal-content">
+                        <div class="viz-modal-header">
+                            <div>
+                                <h2 style="color: var(--text-primary); margin: 0; font-size: 24px; font-weight: 600;">📊 Data Visualization</h2>
+                                <p style="color: var(--text-secondary); margin: 8px 0 0 0; font-size: 14px;">Interactive chart view of your query results</p>
+                            </div>
+                            <button class="btn-secondary-sm" id="closeVizBtn" title="Close Modal">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                                Close
+                            </button>
+                        </div>
+                        <div class="viz-modal-body">
+                            <!-- Left Sidebar: Chart Controls -->
+                            <div class="viz-controls-sidebar">
+                                <div class="viz-control-section">
+                                    <h3 class="viz-control-title">Chart Type</h3>
+                                    <div class="viz-chart-type-grid">
+                                        <button class="viz-chart-type-btn active" data-chart-type="bar" title="Bar Chart">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="13" width="4" height="8"></rect>
+                                                <rect x="10" y="8" width="4" height="13"></rect>
+                                                <rect x="17" y="3" width="4" height="18"></rect>
+                                            </svg>
+                                            <span>Bar</span>
+                                        </button>
+                                        <button class="viz-chart-type-btn" data-chart-type="line" title="Line Chart">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 17 9 11 13 15 21 7"></polyline>
+                                            </svg>
+                                            <span>Line</span>
+                                        </button>
+                                        <button class="viz-chart-type-btn" data-chart-type="pie" title="Pie Chart">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M12 2v10l8.5 5"></path>
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                            </svg>
+                                            <span>Pie</span>
+                                        </button>
+                                        <button class="viz-chart-type-btn" data-chart-type="doughnut" title="Doughnut Chart">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <circle cx="12" cy="12" r="10"></circle>
+                                                <circle cx="12" cy="12" r="5"></circle>
+                                            </svg>
+                                            <span>Doughnut</span>
+                                        </button>
+                                        <button class="viz-chart-type-btn" data-chart-type="area" title="Area Chart">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M3 17L9 11L13 15L21 7L21 21L3 21Z" fill="currentColor" opacity="0.3"></path>
+                                                <polyline points="3 17 9 11 13 15 21 7"></polyline>
+                                            </svg>
+                                            <span>Area</span>
+                                        </button>
+                                        <button class="viz-chart-type-btn" data-chart-type="scatter" title="Scatter Plot">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                                <circle cx="5" cy="18" r="2"></circle>
+                                                <circle cx="9" cy="12" r="2"></circle>
+                                                <circle cx="13" cy="15" r="2"></circle>
+                                                <circle cx="17" cy="8" r="2"></circle>
+                                                <circle cx="20" cy="5" r="2"></circle>
+                                            </svg>
+                                            <span>Scatter</span>
+                                        </button>
+                                        <button class="viz-chart-type-btn" data-chart-type="horizontalBar" title="Horizontal Bar">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="3" width="10" height="4"></rect>
+                                                <rect x="3" y="10" width="15" height="4"></rect>
+                                                <rect x="3" y="17" width="18" height="4"></rect>
+                                            </svg>
+                                            <span>H-Bar</span>
+                                        </button>
+                                        <button class="viz-chart-type-btn" data-chart-type="radar" title="Radar Chart">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polygon points="12 2 20 8 20 16 12 22 4 16 4 8"></polygon>
+                                                <polygon points="12 7 17 10 17 14 12 17 7 14 7 10" fill="currentColor" opacity="0.3"></polygon>
+                                            </svg>
+                                            <span>Radar</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="viz-control-section">
+                                    <h3 class="viz-control-title">Color Scheme</h3>
+                                    <div class="viz-color-schemes">
+                                        <button class="viz-color-scheme active" data-scheme="modern" title="Modern">
+                                            <div class="color-preview" style="background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);"></div>
+                                            <span>Modern</span>
+                                        </button>
+                                        <button class="viz-color-scheme" data-scheme="ocean" title="Ocean">
+                                            <div class="color-preview" style="background: linear-gradient(90deg, #0ea5e9, #06b6d4, #10b981);"></div>
+                                            <span>Ocean</span>
+                                        </button>
+                                        <button class="viz-color-scheme" data-scheme="sunset" title="Sunset">
+                                            <div class="color-preview" style="background: linear-gradient(90deg, #f59e0b, #ef4444, #ec4899);"></div>
+                                            <span>Sunset</span>
+                                        </button>
+                                        <button class="viz-color-scheme" data-scheme="forest" title="Forest">
+                                            <div class="color-preview" style="background: linear-gradient(90deg, #22c55e, #84cc16, #eab308);"></div>
+                                            <span>Forest</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="viz-control-section">
+                                    <h3 class="viz-control-title">Data Settings</h3>
+                                    <div class="viz-form-group">
+                                        <label for="vizDataLimit">Data Limit</label>
+                                        <input type="range" id="vizDataLimit" min="10" max="100" value="20" step="10">
+                                        <span class="viz-range-value" id="vizDataLimitValue">20 rows</span>
+                                    </div>
+                                    <div class="viz-form-group">
+                                        <label for="vizLabelColumn">X-Axis (Labels)</label>
+                                        <select id="vizLabelColumn" class="viz-select">
+                                            <option value="auto">Auto-detect</option>
+                                        </select>
+                                    </div>
+                                    <div class="viz-form-group">
+                                        <label for="vizValueColumn">Y-Axis (Values)</label>
+                                        <select id="vizValueColumn" class="viz-select">
+                                            <option value="auto">Auto-detect</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="viz-control-section">
+                                    <h3 class="viz-control-title">Chart Options</h3>
+                                    <div class="viz-checkbox-group">
+                                        <label class="viz-checkbox">
+                                            <input type="checkbox" id="vizShowGrid" checked>
+                                            <span>Show Grid</span>
+                                        </label>
+                                        <label class="viz-checkbox">
+                                            <input type="checkbox" id="vizShowLegend" checked>
+                                            <span>Show Legend</span>
+                                        </label>
+                                        <label class="viz-checkbox">
+                                            <input type="checkbox" id="vizAnimate" checked>
+                                            <span>Animate</span>
+                                        </label>
+                                        <label class="viz-checkbox">
+                                            <input type="checkbox" id="vizShowValues">
+                                            <span>Show Values</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="viz-control-section">
+                                    <button class="viz-btn-apply" id="vizApplySettings">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                            <path d="M9 12l2 2 4-4"></path>
+                                        </svg>
+                                        Apply Changes
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Main Chart Area -->
+                            <div class="viz-main-area">
+                                <div class="viz-toolbar">
+                                    <div class="viz-toolbar-left">
+                                        <input type="text" id="vizChartTitle" class="viz-title-input" placeholder="Chart Title (optional)">
+                                    </div>
+                                    <div class="viz-toolbar-right">
+                                        <button class="viz-toolbar-btn" id="vizToggleTable" title="Toggle Data Table">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                                <line x1="3" y1="15" x2="21" y2="15"></line>
+                                                <line x1="9" y1="9" x2="9" y2="21"></line>
+                                            </svg>
+                                            Table
+                                        </button>
+                                        <button class="viz-toolbar-btn" id="vizExportPNG" title="Download as PNG">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path>
+                                                <polyline points="7 10 12 15 17 10"></polyline>
+                                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                                            </svg>
+                                            PNG
+                                        </button>
+                                        <button class="viz-toolbar-btn" id="vizExportCSV" title="Download Data as CSV">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path>
+                                                <polyline points="14 2 14 8 20 8"></polyline>
+                                                <line x1="8" y1="13" x2="16" y2="13"></line>
+                                                <line x1="8" y1="17" x2="16" y2="17"></line>
+                                            </svg>
+                                            CSV
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="viz-chart-wrapper">
+                                    <div class="chart-container" id="chartContainer">
+                                        <canvas id="dashboardChart"></canvas>
+                                    </div>
+                                    <div class="viz-data-table" id="vizDataTable" style="display: none;">
+                                        <table class="viz-table">
+                                            <thead id="vizTableHead"></thead>
+                                            <tbody id="vizTableBody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </section>
+
+            <!-- Databases Section -->
+            <section class="content-section" id="databasesSection">
+                <div class="section-header">
+                    <h2>Database Setup</h2>
+                    <p>Manage your database connections and view schemas</p>
+                </div>
+
+                <div class="database-setup-container">
+                    <!-- Left: Connections Tree -->
+                    <div class="connections-panel">
+                        <div class="panel-header">
+                            <h3>Connections</h3>
+                            <div class="panel-actions">
+                                <button class="btn-icon-sm" id="refreshSchemaBtn" title="Refresh">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                    </svg>
+                                </button>
+                                <button class="btn-primary" id="addConnectionBtn">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    Add Connection
+                                </button>
+                            </div>
+                        </div>
+                        <div class="connections-tree" id="connectionsTree">
+                            <div class="empty-state">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                                <p>Loading connections...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Schema Explorer -->
+                    <div class="connection-details-panel">
+                        <!-- Placeholder shown when no connection selected -->
+                        <div class="connection-placeholder" id="schemaPlaceholder">
+                            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                            </svg>
+                            <h3>Welcome to Database Explorer</h3>
+                            <p>Select a connection from the left to explore tables, columns, and data.<br>This helps you understand what data is available before writing queries.</p>
+                        </div>
+
+                        <!-- Schema Explorer shown when connection is selected -->
+                        <div class="schema-explorer" id="schemaExplorer" style="display: none;">
+                            <div class="schema-header">
+                                <div class="schema-header-left">
+                                    <h3 id="schemaConnectionName">Database Schema</h3>
+                                    <span class="schema-badge" id="schemaTableCount">0 tables</span>
+                                </div>
+                                <div class="schema-header-right">
+                                    <div class="schema-search">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <path d="m21 21-4.35-4.35"></path>
+                                        </svg>
+                                        <input type="text" id="schemaSearchInput" placeholder="Search tables & columns...">
+                                    </div>
+                                    <button class="btn-icon-sm" id="refreshSchemaDetailsBtn" title="Refresh Schema">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="23 4 23 10 17 10"></polyline>
+                                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="schema-content">
+                                <!-- Tables List -->
+                                <div class="schema-tables-list" id="schemaTablesList">
+                                    <div class="loading-state">
+                                        <div class="spinner"></div>
+                                        <p>Loading schema...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example Queries Widget -->
+                <div class="example-queries-card" id="exampleQueriesCard">
+                    <div class="example-queries-header">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                            </svg>
+                            Query Patterns & Examples
+                        </h3>
+                        <p>Click to see examples - replace [table_name] and [column] with your actual database schema</p>
+                    </div>
+                    <div class="example-queries-grid">
+                        <button class="example-query-btn" onclick="runExampleQuery('Show tables in database')">
+                            <div class="example-query-icon">🗂️</div>
+                            <div class="example-query-content">
+                                <div class="example-query-title">View Tables</div>
+                                <div class="example-query-text">Show tables in database</div>
+                            </div>
+                        </button>
+                        <button class="example-query-btn" onclick="showQueryHelp('all')">
+                            <div class="example-query-icon">📋</div>
+                            <div class="example-query-content">
+                                <div class="example-query-title">View All Records</div>
+                                <div class="example-query-text">show all [table_name]</div>
+                            </div>
+                        </button>
+                        <button class="example-query-btn" onclick="showQueryHelp('count')">
+                            <div class="example-query-icon">🔢</div>
+                            <div class="example-query-content">
+                                <div class="example-query-title">Count Records</div>
+                                <div class="example-query-text">count [table_name]</div>
+                            </div>
+                        </button>
+                        <button class="example-query-btn" onclick="showQueryHelp('columns')">
+                            <div class="example-query-icon">📊</div>
+                            <div class="example-query-content">
+                                <div class="example-query-title">Select Columns</div>
+                                <div class="example-query-text">show [col1, col2] from [table]</div>
+                            </div>
+                        </button>
+                        <button class="example-query-btn" onclick="showQueryHelp('where')">
+                            <div class="example-query-icon">🔍</div>
+                            <div class="example-query-content">
+                                <div class="example-query-title">Filter Records</div>
+                                <div class="example-query-text">show [table] where [column] = value</div>
+                            </div>
+                        </button>
+                        <button class="example-query-btn" onclick="showQueryHelp('limit')">
+                            <div class="example-query-icon">⏱️</div>
+                            <div class="example-query-content">
+                                <div class="example-query-title">Limit Results</div>
+                                <div class="example-query-text">show top 10 [table_name]</div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Query Pattern Help -->
+                    <div id="queryPatternHelp" style="display: none; margin-top: 16px; padding: 16px; background: rgba(255,255,255,0.1); border-radius: 8px; color: white;">
+                        <h4 style="margin: 0 0 12px 0; font-size: 16px;">💡 Query Pattern</h4>
+                        <p style="margin: 0 0 8px 0; font-size: 14px;" id="patternDescription"></p>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 6px; font-family: monospace; font-size: 13px;" id="patternExample"></div>
+                        <button onclick="closeQueryHelp()" style="margin-top: 12px; padding: 6px 12px; background: rgba(255,255,255,0.2); border: none; border-radius: 4px; color: white; cursor: pointer;">Close</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Library Section (Unified History + Saved Queries) -->
+            <section class="content-section" id="librarySection">
+                <div class="section-header">
+                    <h2>Query Library</h2>
+                    <p>Access your query history and saved queries in one place</p>
+                </div>
+
+                <div class="library-container">
+                    <!-- Tab Navigation -->
+                    <div class="library-tabs">
+                        <button class="library-tab active" data-tab="history">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                            <span>History</span>
+                        </button>
+                        <button class="library-tab" data-tab="saved">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                            <span>Saved</span>
+                        </button>
+                        <button class="library-tab" data-tab="favorites">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                            <span>Favorites</span>
+                        </button>
+                    </div>
+
+                    <!-- Search Bar -->
+                    <div class="library-search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input
+                            type="text"
+                            id="librarySearch"
+                            placeholder="Search all queries..."
+                            class="search-input"
+                        >
+                        <button class="btn-icon-sm" id="refreshLibraryBtn" title="Refresh">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="library-content">
+                        <!-- History Tab -->
+                        <div class="library-tab-content active" data-content="history">
+                            <div id="historyList">
+                                <div class="empty-state">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                    </svg>
+                                    <p>No query history yet</p>
+                                    <small>Your executed queries will appear here</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Saved Tab -->
+                        <div class="library-tab-content" data-content="saved">
+                            <div id="savedList">
+                                <div class="empty-state">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                    <p>No saved queries</p>
+                                    <small>Save your favorite queries for quick access</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Favorites Tab -->
+                        <div class="library-tab-content" data-content="favorites">
+                            <div id="favoritesList">
+                                <div class="empty-state">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                    </svg>
+                                    <p>No favorite queries</p>
+                                    <small>Star queries to add them to favorites</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboards Section -->
+            <section class="content-section" id="dashboardsSection">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <h2>Dashboard Builder</h2>
+                        <p>Create and manage custom dashboards with multiple queries and visualizations</p>
+                    </div>
+                    <div class="section-header-right">
+                        <button class="btn-primary" id="createDashboardBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Create Dashboard
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Stats -->
+                <div class="dashboard-stats-row" id="dashboardStatsRow">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="9"></rect>
+                                <rect x="14" y="3" width="7" height="5"></rect>
+                                <rect x="14" y="12" width="7" height="9"></rect>
+                                <rect x="3" y="16" width="7" height="5"></rect>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalDashboardsCount">0</div>
+                            <div class="stat-label">Total Dashboards</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="favoriteDashboardsCount">0</div>
+                            <div class="stat-label">Favorites</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalWidgetsCount">0</div>
+                            <div class="stat-label">Total Widgets</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalViewsCount">0</div>
+                            <div class="stat-label">Total Views</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboards Grid -->
+                <div class="dashboards-container">
+                    <div class="dashboards-grid" id="dashboardsGrid">
+                        <!-- Dashboard cards will be inserted here dynamically -->
+                        <div class="loading-state">
+                            <div class="spinner"></div>
+                            <p>Loading dashboards...</p>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="dashboardsEmptyState" style="display: none;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="7" height="9"></rect>
+                            <rect x="14" y="3" width="7" height="5"></rect>
+                            <rect x="14" y="12" width="7" height="9"></rect>
+                            <rect x="3" y="16" width="7" height="5"></rect>
+                        </svg>
+                        <h3>No Dashboards Yet</h3>
+                        <p>Create your first dashboard to visualize multiple queries in one place</p>
+                        <button class="btn-primary" onclick="document.getElementById('createDashboardBtn').click()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Create Your First Dashboard
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schedules Section -->
+            <section class="content-section" id="schedulesSection">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <h2>Scheduled Queries & Email Reports</h2>
+                        <p>Automate query execution and deliver results via email on a schedule</p>
+                    </div>
+                    <div class="section-header-right">
+                        <button class="btn-primary" id="createScheduleBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Create Schedule
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Schedule Stats -->
+                <div class="dashboard-stats-row" id="scheduleStatsRow">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalSchedulesCount">0</div>
+                            <div class="stat-label">Total Schedules</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 10"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="activeSchedulesCount">0</div>
+                            <div class="stat-label">Active Schedules</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalExecutionsCount">0</div>
+                            <div class="stat-label">Executions This Month</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value" id="totalEmailsSentCount">0</div>
+                            <div class="stat-label">Emails Sent</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedules Grid -->
+                <div class="dashboards-container">
+                    <div class="schedules-grid" id="schedulesGrid">
+                        <!-- Schedule cards will be inserted here dynamically -->
+                        <div class="loading-state">
+                            <div class="spinner"></div>
+                            <p>Loading schedules...</p>
+                        </div>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="empty-state" id="schedulesEmptyState" style="display: none;">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <h3>No Schedules Yet</h3>
+                        <p>Create your first scheduled query to automate reports and email delivery</p>
+                        <button class="btn-primary" onclick="document.getElementById('createScheduleBtn').click()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Create Your First Schedule
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section class="content-section" id="settingsSection">
+                <div class="section-header">
+                    <h2>Settings</h2>
+                    <p>Manage your account and preferences</p>
+                </div>
+
+                <div class="settings-container">
+                    <div class="settings-grid">
+                        <!-- Account Settings -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                                <h3>Account</h3>
+                            </div>
+                            <p>Manage your profile and account settings</p>
+                            <button class="btn-secondary">Edit Profile</button>
+                        </div>
+
+                        <!-- Connection Settings -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                                </svg>
+                                <h3>Connections</h3>
+                            </div>
+                            <p>Manage saved database connections</p>
+                            <button class="btn-secondary" onclick="document.querySelector('[data-section=\\'databases\\']').click()">View Connections</button>
+                        </div>
+
+                        <!-- Preferences -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M12 1v6m0 6v6"></path>
+                                </svg>
+                                <h3>Preferences</h3>
+                            </div>
+                            <p>Customize your experience</p>
+                            <button class="btn-secondary">Customize</button>
+                        </div>
+
+                        <!-- Help & Documentation -->
+                        <div class="settings-card">
+                            <div class="settings-card-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                                <h3>Help & Docs</h3>
+                            </div>
+                            <p>Get help and view documentation</p>
+                            <button class="btn-secondary">View Docs</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Connection Management Modal -->
+    <div class="modal" id="connectionModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2>Manage Database Connections</h2>
+                <button class="modal-close" id="closeConnectionModal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="connectionModalBody">
+                <!-- Connection management UI will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Dashboard Modal -->
+    <div class="modal" id="createDashboardModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Dashboard</h2>
+                <button class="modal-close" onclick="closeCreateDashboardModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createDashboardForm">
+                    <div class="form-group">
+                        <label for="dashboardName">Dashboard Name *</label>
+                        <input type="text" id="dashboardName" class="form-input" placeholder="e.g., Sales Analytics Dashboard" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dashboardDescription">Description</label>
+                        <textarea id="dashboardDescription" class="form-input" rows="3" placeholder="Brief description of what this dashboard shows..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="dashboardLayout">Layout Template</label>
+                        <select id="dashboardLayout" class="form-input">
+                            <option value="blank">Blank Dashboard (Start from scratch)</option>
+                            <option value="executive">Executive Summary (4 KPIs + 2 charts)</option>
+                            <option value="analytics">Analytics Dashboard (2 metrics + 3 charts)</option>
+                            <option value="operations">Operations Monitor (1 table + 2 charts)</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeCreateDashboardModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Create Dashboard</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard View Modal -->
+    <div class="modal modal-fullscreen" id="dashboardViewModal" style="display: none;">
+        <div class="modal-content dashboard-view-content">
+            <div class="modal-header dashboard-view-header">
+                <div class="dashboard-view-header-left">
+                    <h2 id="dashboardViewTitle">Dashboard</h2>
+                    <div class="dashboard-view-actions">
+                        <button class="btn-icon-sm" id="toggleDashboardFavorite" title="Add to favorites">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </button>
+                        <button class="btn-icon-sm" id="refreshDashboard" title="Refresh data">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="23 4 23 10 17 10"></polyline>
+                                <polyline points="1 20 1 14 7 14"></polyline>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                            </svg>
+                        </button>
+                        <button class="btn-icon-sm" id="shareDashboard" title="Share dashboard">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                        </button>
+                        <button class="btn-secondary-sm" id="addWidgetBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Add Widget
+                        </button>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeDashboardView()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body dashboard-view-body">
+                <div class="dashboard-grid-container" id="dashboardGridContainer">
+                    <!-- Dashboard widgets will be rendered here -->
+                    <div class="dashboard-empty-state">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        <p>No widgets added yet</p>
+                        <button class="btn-primary-sm" onclick="document.getElementById('addWidgetBtn').click()">Add Your First Widget</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Widget Modal -->
+    <div class="modal" id="addWidgetModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Widget to Dashboard</h2>
+                <button class="modal-close" onclick="closeAddWidgetModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addWidgetForm">
+                    <div class="form-group">
+                        <label for="widgetType">Widget Type *</label>
+                        <select id="widgetType" class="form-input" required>
+                            <option value="">Select widget type...</option>
+                            <option value="table">📊 Data Table</option>
+                            <option value="chart_bar">📊 Bar Chart</option>
+                            <option value="chart_line">📈 Line Chart</option>
+                            <option value="chart_pie">🥧 Pie Chart</option>
+                            <option value="metric">🔢 Metric Card</option>
+                            <option value="kpi">📍 KPI Indicator</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="widgetTitle">Widget Title *</label>
+                        <input type="text" id="widgetTitle" class="form-input" placeholder="e.g., Monthly Sales" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="widgetQuery">Query *</label>
+                        <textarea id="widgetQuery" class="form-input" rows="4" placeholder="Enter natural language query or SQL..." required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="widgetWidth">Width (columns)</label>
+                            <input type="number" id="widgetWidth" class="form-input" min="1" max="12" value="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="widgetHeight">Height (rows)</label>
+                            <input type="number" id="widgetHeight" class="form-input" min="1" max="12" value="4">
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeAddWidgetModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Add Widget</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Schedule Modal -->
+    <div class="modal" id="createScheduleModal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2>Create Scheduled Query</h2>
+                <button class="modal-close" onclick="closeCreateScheduleModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createScheduleForm">
+                    <div class="form-group">
+                        <label for="scheduleName">Schedule Name *</label>
+                        <input type="text" id="scheduleName" class="form-input" placeholder="e.g., Daily Sales Report" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleDescription">Description</label>
+                        <textarea id="scheduleDescription" class="form-input" rows="2" placeholder="Brief description of this scheduled report..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleQuery">Query *</label>
+                        <textarea id="scheduleQuery" class="form-input" rows="4" placeholder="Enter natural language query or SQL..." required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="scheduleFrequency">Frequency *</label>
+                            <select id="scheduleFrequency" class="form-input" required>
+                                <option value="">Select frequency...</option>
+                                <option value="once">Run Once</option>
+                                <option value="hourly">Every Hour</option>
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="custom">Custom (Cron)</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="cronExpressionGroup" style="display: none;">
+                            <label for="scheduleCronExpression">Cron Expression</label>
+                            <input type="text" id="scheduleCronExpression" class="form-input" placeholder="0 9 * * *">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleEmailRecipients">Email Recipients *</label>
+                        <input type="text" id="scheduleEmailRecipients" class="form-input" placeholder="email1@example.com, email2@example.com" required>
+                        <small class="form-hint">Separate multiple emails with commas</small>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="scheduleEmailSubject">Email Subject</label>
+                            <input type="text" id="scheduleEmailSubject" class="form-input" placeholder="Optional custom subject">
+                        </div>
+                        <div class="form-group">
+                            <label for="scheduleEmailFormat">Email Format *</label>
+                            <select id="scheduleEmailFormat" class="form-input" required>
+                                <option value="html">HTML Table</option>
+                                <option value="csv">CSV Attachment</option>
+                                <option value="both">Both (HTML + CSV)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduleConnection">Database Connection</label>
+                        <select id="scheduleConnection" class="form-input">
+                            <option value="">Default Database</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-secondary" onclick="closeCreateScheduleModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Create Schedule</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule History Modal -->
+    <div class="modal modal-fullscreen" id="scheduleHistoryModal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h2 id="scheduleHistoryTitle">Execution History</h2>
+                    <p style="color: var(--text-secondary); margin: 8px 0 0 0; font-size: 14px;">View past executions and email delivery status</p>
+                </div>
+                <button class="modal-close" onclick="closeScheduleHistoryModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="schedule-history-content">
+                    <!-- History table will be rendered here -->
+                    <div class="results-table-container">
+                        <table class="results-table" id="scheduleHistoryTable">
+                            <thead>
+                                <tr>
+                                    <th>Execution Time</th>
+                                    <th>Status</th>
+                                    <th>Duration</th>
+                                    <th>Results</th>
+                                    <th>Email Sent</th>
+                                    <th>Error Message</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scheduleHistoryTableBody">
+                                <!-- History rows will be inserted here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UI Utilities (must load first) -->
+    <script src="{{ url_for('static', filename='js/ui-utils.js') }}"></script>
+    <!-- Main Dashboard Script -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+    <!-- Subscription Widget Script -->
+    <script>
+        // Load subscription data on page load
+        async function loadSubscriptionData() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return;
+
+                const response = await fetch('/api/subscription', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                if (data.success && data.subscription) {
+                    const { subscription, usage } = data;
+                    const planDetails = subscription.plan_details;
+
+                    // Update plan name
+                    document.getElementById('currentPlanName').textContent = planDetails.name;
+
+                    // Update usage bar and text
+                    const queriesLimit = planDetails.limits.queries_per_day;
+                    const queriesUsed = usage.queries_count;
+
+                    if (queriesLimit === -1) {
+                        // Unlimited plan
+                        document.getElementById('usageText').textContent = `${queriesUsed} queries today`;
+                    } else {
+                        // Limited plan
+                        const usagePercent = (queriesUsed / queriesLimit) * 100;
+                        document.getElementById('usageBarMini').style.display = 'block';
+                        document.getElementById('usageFill').style.width = `${Math.min(usagePercent, 100)}%`;
+
+                        // Color code the usage bar
+                        const usageFill = document.getElementById('usageFill');
+                        if (usagePercent >= 90) {
+                            usageFill.style.background = '#f56565'; // Red
+                        } else if (usagePercent >= 70) {
+                            usageFill.style.background = '#ed8936'; // Orange
+                        } else {
+                            usageFill.style.background = '#48bb78'; // Green
+                        }
+
+                        document.getElementById('usageText').textContent = `${queriesUsed}/${queriesLimit} queries`;
+
+                        // Show upgrade prompt if near limit
+                        if (queriesUsed >= queriesLimit) {
+                            document.getElementById('usageText').textContent = 'Limit reached!';
+                            document.getElementById('usageText').style.color = '#f56565';
+                        }
+                    }
+
+                    // Style the plan badge based on plan
+                    const badge = document.querySelector('.subscription-badge');
+                    if (subscription.plan === 'pro') {
+                        badge.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                        badge.style.color = 'white';
+                    } else if (subscription.plan === 'enterprise') {
+                        badge.style.background = 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)';
+                        badge.style.color = 'white';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading subscription:', error);
+            }
+        }
+
+        // Load subscription data when page loads
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadSubscriptionData);
+        } else {
+            loadSubscriptionData();
+        }
+    </script>
+
+    <!-- Subscription Widget Styles -->
+    <style>
+        .subscription-widget {
+            display: flex;
+            align-items: center;
+        }
+
+        .subscription-link {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .subscription-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .subscription-badge:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .subscription-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .usage-bar-mini {
+            width: 120px;
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .usage-fill {
+            height: 100%;
+            background: #48bb78;
+            transition: width 0.3s ease;
+        }
+
+        /* Example Queries Widget */
+        .example-queries-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 24px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .example-queries-header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .example-queries-header h3 {
+            color: white;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .example-queries-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .example-queries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .example-query-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .example-query-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .example-query-icon {
+            font-size: 24px;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .example-query-content {
+            flex: 1;
+        }
+
+        .example-query-title {
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .example-query-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        /* Small Spinner for Button */
+        .spinner-small {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 400px;
+        }
+
+        .toast {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            animation: slideIn 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toast.hiding {
+            animation: slideOut 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toast.success .toast-icon { color: #48bb78; }
+        .toast.error .toast-icon { color: #f56565; }
+        .toast.warning .toast-icon { color: #ed8936; }
+        .toast.info .toast-icon { color: #4299e1; }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .toast.success .toast-title { color: #2f855a; }
+        .toast.error .toast-title { color: #c53030; }
+        .toast.warning .toast-title { color: #c05621; }
+        .toast.info .toast-title { color: #2c5282; }
+
+        .toast-message {
+            font-size: 13px;
+            color: #4a5568;
+            line-height: 1.4;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            color: #a0aec0;
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+            transition: color 0.2s;
+        }
+
+        .toast-close:hover {
+            color: #4a5568;
+        }
+
+        .toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.3), rgba(102, 126, 234, 0.7));
+            animation: progress 5s linear;
+        }
+
+        @keyframes progress {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .example-queries-card {
+                padding: 24px 16px;
+            }
+
+            .example-queries-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toast-container {
+                left: 12px;
+                right: 12px;
+                max-width: none;
+            }
+        }
+    </style>
+</body>
+</html>

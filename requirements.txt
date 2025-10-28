@@ -1,0 +1,65 @@
+# Voice-Driven AI System Requirements
+
+# Speech Recognition
+openai-whisper==20231117
+sounddevice==0.4.6
+soundfile==0.12.1
+pyaudio==0.2.14
+
+# Text-to-Speech (Voice Feedback)
+pyttsx3==2.90
+
+# NLP and AI Models
+transformers==4.36.0
+torch==2.1.2
+openai==1.6.1
+sentencepiece==0.1.99
+
+# Database
+mysql-connector-python==8.2.0
+pymysql==1.1.0
+# sqlite3 is built-in with Python
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.2
+
+# Power BI Integration
+requests==2.31.0
+msal==1.26.0
+
+# Web Interface
+flask==3.0.0
+flask-cors==4.0.0
+flask-login==0.6.3
+flask-jwt-extended==4.6.0
+bcrypt==4.1.2
+psycopg2-binary==2.9.9
+
+# Production WSGI Server (Windows-compatible)
+waitress==2.1.2
+
+# Rate Limiting
+Flask-Limiter==3.5.0
+
+# Scheduled Tasks
+APScheduler==3.10.4
+
+# Excel Export Support
+openpyxl==3.1.2
+
+# Payment Processing
+stripe==7.8.0
+
+# Configuration and Utilities
+python-dotenv==1.0.0
+pyyaml==6.0.1
+colorama==0.4.6
+cryptography==41.0.7
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Logging and Monitoring
+loguru==0.7.2

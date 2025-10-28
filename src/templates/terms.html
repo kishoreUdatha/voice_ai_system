@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Voice AI Database</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .terms-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 48px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            color: #1a202c;
+            margin: 0 0 12px 0;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .content h2 {
+            font-size: 24px;
+            color: #2d3748;
+            margin: 32px 0 16px 0;
+            padding-top: 16px;
+        }
+
+        .content h3 {
+            font-size: 18px;
+            color: #4a5568;
+            margin: 24px 0 12px 0;
+        }
+
+        .content p {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .content ul {
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .content li {
+            color: #4a5568;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 24px;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: #764ba2;
+            gap: 12px;
+        }
+
+        .warning-box {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+            padding: 20px;
+            margin: 24px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box p {
+            margin: 0;
+            color: #742a2a;
+        }
+
+        .contact-box {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-top: 32px;
+            border-radius: 8px;
+        }
+
+        .contact-box p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .terms-container {
+                padding: 32px 24px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="terms-container">
+        <a href="/" class="back-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Home
+        </a>
+
+        <div class="header">
+            <h1>Terms of Service</h1>
+            <p>Last updated: {{ now().strftime('%B %d, %Y') }}</p>
+        </div>
+
+        <div class="content">
+            <h2>1. Acceptance of Terms</h2>
+            <p>By accessing or using Voice AI Database ("the Service"), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not use our Service.</p>
+
+            <h2>2. Description of Service</h2>
+            <p>Voice AI Database provides an AI-powered natural language interface for database querying. The Service allows you to:</p>
+            <ul>
+                <li>Convert natural language queries to SQL</li>
+                <li>Connect to multiple databases</li>
+                <li>Execute queries and visualize results</li>
+                <li>Save and schedule queries</li>
+                <li>Export data and create dashboards</li>
+            </ul>
+
+            <h2>3. User Accounts</h2>
+
+            <h3>3.1 Account Creation</h3>
+            <p>You must provide accurate and complete information when creating an account. You are responsible for maintaining the confidentiality of your account credentials.</p>
+
+            <h3>3.2 Account Security</h3>
+            <p>You are responsible for all activities under your account. Notify us immediately of any unauthorized access or security breach.</p>
+
+            <h3>3.3 Account Termination</h3>
+            <p>We reserve the right to suspend or terminate your account for violations of these terms or illegal activities.</p>
+
+            <h2>4. Subscription Plans and Billing</h2>
+
+            <h3>4.1 Free Plan</h3>
+            <p>Limited to 10 queries per day with basic features.</p>
+
+            <h3>4.2 Paid Plans</h3>
+            <ul>
+                <li>Pro Plan: $19/month - Unlimited queries, advanced features</li>
+                <li>Enterprise Plan: $99/month - All features, priority support</li>
+            </ul>
+
+            <h3>4.3 Billing</h3>
+            <p>Subscriptions are billed monthly in advance. Payments are processed securely through Stripe. No refunds for partial months.</p>
+
+            <h3>4.4 Cancellation</h3>
+            <p>You may cancel your subscription at any time. Access continues until the end of the billing period.</p>
+
+            <h3>4.5 Price Changes</h3>
+            <p>We reserve the right to modify pricing with 30 days' notice to existing subscribers.</p>
+
+            <h2>5. Acceptable Use Policy</h2>
+
+            <div class="warning-box">
+                <p><strong>You may NOT use the Service to:</strong></p>
+            </div>
+
+            <ul>
+                <li>Violate any laws or regulations</li>
+                <li>Access databases without proper authorization</li>
+                <li>Store or process illegal content</li>
+                <li>Attempt to hack, disrupt, or damage the Service</li>
+                <li>Use the Service for spam or malicious activities</li>
+                <li>Reverse engineer or copy our AI models</li>
+                <li>Exceed rate limits or abuse resources</li>
+                <li>Share your account with unauthorized users</li>
+            </ul>
+
+            <h2>6. Data and Privacy</h2>
+
+            <h3>6.1 Your Data</h3>
+            <p>You retain ownership of your data and queries. We process your data as described in our <a href="/privacy" style="color: #667eea;">Privacy Policy</a>.</p>
+
+            <h3>6.2 Database Security</h3>
+            <p>Database credentials are encrypted at rest. You are responsible for securing your database connections.</p>
+
+            <h3>6.3 Data Backup</h3>
+            <p>We recommend maintaining your own backups. We are not responsible for data loss.</p>
+
+            <h2>7. Intellectual Property</h2>
+
+            <h3>7.1 Our Rights</h3>
+            <p>Voice AI Database, including all code, designs, and AI models, is protected by copyright and other intellectual property laws.</p>
+
+            <h3>7.2 Your Rights</h3>
+            <p>You retain all rights to your queries, data, and generated SQL. We may use anonymized query patterns to improve our AI.</p>
+
+            <h3>7.3 Feedback</h3>
+            <p>Any feedback or suggestions you provide may be used by us without compensation.</p>
+
+            <h2>8. Service Availability</h2>
+
+            <h3>8.1 Uptime</h3>
+            <p>We strive for 99.9% uptime but do not guarantee uninterrupted service.</p>
+
+            <h3>8.2 Maintenance</h3>
+            <p>We may perform scheduled maintenance with advance notice when possible.</p>
+
+            <h3>8.3 Service Changes</h3>
+            <p>We reserve the right to modify or discontinue features with reasonable notice.</p>
+
+            <h2>9. Limitations of Liability</h2>
+
+            <div class="warning-box">
+                <p><strong>THE SERVICE IS PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND.</strong></p>
+            </div>
+
+            <p>To the maximum extent permitted by law:</p>
+            <ul>
+                <li>We are not liable for any indirect, incidental, or consequential damages</li>
+                <li>Our total liability is limited to the amount you paid in the last 12 months</li>
+                <li>We are not responsible for data loss or security breaches in your databases</li>
+                <li>AI-generated SQL should be reviewed before execution on production databases</li>
+            </ul>
+
+            <h2>10. Indemnification</h2>
+            <p>You agree to indemnify and hold harmless Voice AI Database from any claims arising from your use of the Service or violation of these terms.</p>
+
+            <h2>11. API Usage (Enterprise Plan)</h2>
+            <p>API access is subject to rate limits and fair use. Commercial API usage requires explicit authorization.</p>
+
+            <h2>12. Third-Party Services</h2>
+            <p>The Service integrates with third-party services (databases, payment processors). Their terms apply to your use of those services.</p>
+
+            <h2>13. Governing Law</h2>
+            <p>These terms are governed by the laws of [Your Jurisdiction]. Disputes will be resolved in the courts of [Your Jurisdiction].</p>
+
+            <h2>14. Dispute Resolution</h2>
+            <p>For disputes under $10,000, you agree to informal resolution before litigation. Enterprise customers may be required to use binding arbitration.</p>
+
+            <h2>15. Changes to Terms</h2>
+            <p>We may modify these terms at any time. Continued use after changes constitutes acceptance. Material changes will be notified via email.</p>
+
+            <h2>16. Severability</h2>
+            <p>If any provision is found unenforceable, the remaining provisions continue in effect.</p>
+
+            <h2>17. Entire Agreement</h2>
+            <p>These terms, together with our Privacy Policy, constitute the entire agreement between you and Voice AI Database.</p>
+
+            <div class="contact-box">
+                <h3 style="margin-top: 0;">Questions?</h3>
+                <p>If you have questions about these terms, please contact us at:</p>
+                <p><strong>Email:</strong> legal@voiceaidatabase.com</p>
+                <p><strong>Support:</strong> support@voiceaidatabase.com</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

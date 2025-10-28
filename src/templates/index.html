@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice-Driven AI Database System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                    <div>
+                        <h1 class="logo-title">Voice AI Database</h1>
+                        <p class="logo-subtitle">Natural Language Queries - FREE Forever</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="userCount">-</div>
+                        <div class="stat-label">Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="productCount">-</div>
+                        <div class="stat-label">Products</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="orderCount">-</div>
+                        <div class="stat-label">Orders</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Query Section -->
+            <section class="query-section">
+                <div class="query-card">
+                    <h2 class="section-title">Ask Your Question</h2>
+                    <p class="section-subtitle">Type your question in plain English - AI will convert it to SQL automatically</p>
+
+                    <div class="input-group">
+                        <div class="input-with-voice">
+                            <textarea
+                                id="queryInput"
+                                class="query-input"
+                                placeholder="e.g., Show me all users, What is the most expensive product?, How many orders do we have?"
+                                rows="3"
+                            ></textarea>
+                            <button id="voiceBtn" class="btn-voice" title="Click and speak your question">
+                                <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <button id="executeBtn" class="btn btn-primary">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                            </svg>
+                            Execute Query
+                        </button>
+                    </div>
+
+                    <!-- Voice Hints -->
+                    <div class="voice-hints">
+                        <div class="voice-hint-header">
+                            <svg class="hint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            </svg>
+                            <span>Try saying:</span>
+                        </div>
+                        <div class="voice-hint-examples">
+                            <span class="voice-hint-item" onclick="useExample('Show me all products')">💬 "Show me all products"</span>
+                            <span class="voice-hint-item" onclick="useExample('How many users do we have?')">💬 "How many users?"</span>
+                            <span class="voice-hint-item" onclick="useExample('What is the most expensive product?')">💬 "Most expensive product?"</span>
+                            <span class="voice-hint-item" onclick="useExample('List all orders')">💬 "List all orders"</span>
+                        </div>
+                    </div>
+
+                    <div id="voiceStatus" class="voice-status" style="display: none;"></div>
+
+                    <div class="quick-actions">
+                        <button class="btn btn-secondary btn-sm" onclick="showSchema()">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 3h7v7H3z"></path>
+                                <path d="M14 3h7v7h-7z"></path>
+                                <path d="M14 14h7v7h-7z"></path>
+                                <path d="M3 14h7v7H3z"></path>
+                            </svg>
+                            Show Database Schema
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="showExamples()">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            Show Examples
+                        </button>
+                        <button class="btn btn-secondary btn-sm" onclick="clearAll()">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SQL Display -->
+                <div id="sqlSection" class="sql-section" style="display: none;">
+                    <div class="sql-card">
+                        <div class="sql-header">
+                            <h3 class="sql-title">Generated SQL</h3>
+                            <button class="btn-icon-only" onclick="copySql()" title="Copy SQL">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <pre id="sqlCode" class="sql-code"></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section" style="display: none;">
+                <div class="results-card">
+                    <div class="results-header">
+                        <h3 class="results-title">Query Results</h3>
+                        <div class="results-actions">
+                            <button class="btn-viz" onclick="showVisualization('bar')" title="Bar Chart">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="20" x2="12" y2="10"></line>
+                                    <line x1="18" y1="20" x2="18" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="16"></line>
+                                </svg>
+                            </button>
+                            <button class="btn-viz" onclick="showVisualization('pie')" title="Pie Chart">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                                    <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+                                </svg>
+                            </button>
+                            <button class="btn-viz" onclick="showVisualization('line')" title="Line Chart">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                                </svg>
+                            </button>
+                            <button class="btn-viz" onclick="exportResults()" title="Export Data">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </button>
+                            <div class="results-count">
+                                <span id="resultCount">0</span> rows
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table id="resultsTable" class="results-table">
+                            <thead id="tableHead"></thead>
+                            <tbody id="tableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualization Section -->
+            <section id="vizSection" class="viz-section" style="display: none;">
+                <div class="viz-card">
+                    <div class="viz-header">
+                        <h3 class="viz-title">Data Visualization</h3>
+                        <button class="btn-icon-only" onclick="closeVisualization()" title="Close">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="myChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Schema Section -->
+            <section id="schemaSection" class="schema-section" style="display: none;">
+                <div class="schema-card">
+                    <div class="schema-header">
+                        <div>
+                            <h3 class="section-title">Database Schema</h3>
+                            <p class="section-subtitle">Available tables and columns you can query</p>
+                        </div>
+                        <button class="btn-icon-only" onclick="closeSchema()" title="Close">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="schema-grid" id="schemaGrid"></div>
+                </div>
+            </section>
+
+            <!-- Examples Section -->
+            <section id="examplesSection" class="examples-section" style="display: none;">
+                <div class="examples-card">
+                    <h3 class="section-title">Example Queries</h3>
+                    <div class="examples-grid" id="examplesGrid"></div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing your query...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <div class="error-content">
+                    <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <div>
+                        <h4 class="error-title">Error</h4>
+                        <p id="errorText" class="error-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Voice-Driven AI Database System | Powered by FREE AI - No API Costs</p>
+        </div>
+    </footer>
+
+    <!-- Modal Container -->
+    <div id="modalContainer"></div>
+
+    <script src="{{ url_for('static', filename='js/wav-recorder.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/export.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/saved-queries.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

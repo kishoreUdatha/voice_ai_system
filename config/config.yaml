@@ -1,0 +1,79 @@
+# Voice-Driven AI System Configuration
+
+# Application Settings
+app:
+  name: "Voice-Driven AI System"
+  version: "1.0.0"
+  debug: true
+
+# OpenAI API Configuration
+openai:
+  api_key: "YOUR_OPENAI_API_KEY_HERE"  # Replace with your actual OpenAI API key
+  model: "gpt-3.5-turbo"  # or "gpt-4" for better results
+  whisper_model: "tiny"  # tiny=fastest, base=balanced, small/medium/large=slower but more accurate
+  max_tokens: 500
+  temperature: 0.3
+
+# Database Configuration
+database:
+  type: "sqlite"  # options: sqlite, mysql, postgresql
+
+  # SQLite Configuration
+  sqlite:
+    database_path: "./data/database.db"
+
+  # MySQL Configuration
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "voice_ai_db"
+    user: "root"
+    password: "YOUR_PASSWORD_HERE"
+
+  # PostgreSQL Configuration
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "voice_ai_db"
+    user: "postgres"
+    password: "YOUR_PASSWORD_HERE"
+
+# Speech Recognition Settings
+speech:
+  sample_rate: 16000
+  channels: 1
+  duration: 5  # seconds to record
+  language: "en"  # Language code
+
+# Text-to-SQL Settings
+text_to_sql:
+  model_name: "t5-base"  # or use OpenAI Codex
+  use_codex: true  # Set to true to use OpenAI Codex instead of T5
+  confirmation_required: true  # Require user confirmation before executing SQL
+
+# Power BI Configuration
+powerbi:
+  enabled: true
+  tenant_id: "YOUR_TENANT_ID"
+  client_id: "YOUR_CLIENT_ID"
+  client_secret: "YOUR_CLIENT_SECRET"
+  workspace_id: "YOUR_WORKSPACE_ID"
+  dataset_id: "YOUR_DATASET_ID"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_file: "./logs/app.log"
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}"
+
+# Security Settings
+security:
+  allowed_operations:
+    - "SELECT"
+    - "INSERT"
+    - "UPDATE"
+  blocked_operations:
+    - "DROP"
+    - "DELETE"
+    - "TRUNCATE"
+  max_query_length: 1000

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - Voice AI Database System</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #667eea;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: #667eea;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .plan-name {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 3em;
+            font-weight: 800;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .price-period {
+            color: #718096;
+            font-size: 0.3em;
+            font-weight: 400;
+        }
+
+        .features {
+            list-style: none;
+            margin: 30px 0;
+            padding: 0;
+        }
+
+        .features li {
+            padding: 12px 0;
+            color: #4a5568;
+            font-size: 0.95em;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li::before {
+            content: '✓';
+            color: #48bb78;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .features li.unavailable {
+            opacity: 0.5;
+        }
+
+        .features li.unavailable::before {
+            content: '✗';
+            color: #f56565;
+        }
+
+        .subscribe-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .subscribe-btn:hover {
+            opacity: 0.9;
+        }
+
+        .subscribe-btn:disabled {
+            background: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        .subscribe-btn.free {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-link a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            border: 2px solid white;
+            border-radius: 8px;
+            display: inline-block;
+            transition: background 0.3s ease;
+        }
+
+        .back-link a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .message {
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .message.success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .message.error {
+            background: #fed7d7;
+            color: #742a2a;
+            border: 1px solid #fc8181;
+        }
+
+        .comparison-table {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table h2 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .feature-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: center;
+        }
+
+        .feature-row:first-child {
+            font-weight: bold;
+            background: #f7fafc;
+            border-radius: 8px;
+        }
+
+        .feature-row:last-child {
+            border-bottom: none;
+        }
+
+        .check-mark {
+            text-align: center;
+            color: #48bb78;
+            font-size: 1.5em;
+        }
+
+        .cross-mark {
+            text-align: center;
+            color: #f56565;
+            font-size: 1.5em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .comparison-table {
+                overflow-x: auto;
+            }
+
+            .feature-row {
+                font-size: 0.9em;
+            }
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Choose Your Plan</h1>
+            <p>Select the perfect plan for your database needs</p>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="pricing-cards">
+            {% for plan_id, plan in plans.items() %}
+            <div class="pricing-card {% if plan_id == 'pro' %}featured{% endif %}">
+                <div class="plan-name">{{ plan.name }}</div>
+                <div class="price">
+                    {% if plan.price == 0 %}
+                        Free
+                    {% else %}
+                        ${{ plan.price }}<span class="price-period">/month</span>
+                    {% endif %}
+                </div>
+
+                <ul class="features">
+                    {% for feature in plan.features %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+
+                <button class="subscribe-btn {% if plan.price == 0 %}free{% endif %}"
+                        onclick="selectPlan('{{ plan_id }}', '{{ plan.name }}', {{ plan.price }})">
+                    {% if plan.price == 0 %}
+                        Get Started
+                    {% else %}
+                        Subscribe Now
+                    {% endif %}
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="comparison-table">
+            <h2>Feature Comparison</h2>
+            <div class="feature-row">
+                <div>Feature</div>
+                <div style="text-align: center;">Free</div>
+                <div style="text-align: center;">Pro</div>
+                <div style="text-align: center;">Enterprise</div>
+            </div>
+            <div class="feature-row">
+                <div>Queries per Day</div>
+                <div style="text-align: center;">10</div>
+                <div style="text-align: center;">Unlimited</div>
+                <div style="text-align: center;">Unlimited</div>
+            </div>
+            <div class="feature-row">
+                <div>Database Connections</div>
+                <div style="text-align: center;">1</div>
+                <div style="text-align: center;">5</div>
+                <div style="text-align: center;">Unlimited</div>
+            </div>
+            <div class="feature-row">
+                <div>Voice Input</div>
+                <div class="cross-mark">✗</div>
+                <div class="check-mark">✓</div>
+                <div class="check-mark">✓</div>
+            </div>
+            <div class="feature-row">
+                <div>Export (CSV, JSON, Excel)</div>
+                <div class="cross-mark">✗</div>
+                <div class="check-mark">✓</div>
+                <div class="check-mark">✓</div>
+            </div>
+            <div class="feature-row">
+                <div>Team Collaboration</div>
+                <div class="cross-mark">✗</div>
+                <div class="cross-mark">✗</div>
+                <div class="check-mark">✓</div>
+            </div>
+            <div class="feature-row">
+                <div>Scheduled Queries</div>
+                <div class="cross-mark">✗</div>
+                <div class="check-mark">✓</div>
+                <div class="check-mark">✓</div>
+            </div>
+            <div class="feature-row">
+                <div>API Access</div>
+                <div class="cross-mark">✗</div>
+                <div class="cross-mark">✗</div>
+                <div class="check-mark">✓</div>
+            </div>
+            <div class="feature-row">
+                <div>Support</div>
+                <div style="text-align: center;">Community</div>
+                <div style="text-align: center;">Email</div>
+                <div style="text-align: center;">Priority</div>
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="/dashboard">Back to Dashboard</a>
+        </div>
+
+        <div class="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 20px; color: white;">Processing...</p>
+        </div>
+    </div>
+
+    <script>
+        // DEMO MODE: Stripe not needed for demo subscriptions
+        // Uncomment this line when Stripe is configured in production:
+        // const stripe = Stripe('{{ stripe_publishable_key }}');
+
+        function showMessage(message, type) {
+            const messageEl = document.getElementById('message');
+            messageEl.textContent = message;
+            messageEl.className = `message ${type}`;
+            messageEl.style.display = 'block';
+
+            setTimeout(() => {
+                messageEl.style.display = 'none';
+            }, 5000);
+        }
+
+        function showLoading(show) {
+            const loadingEl = document.querySelector('.loading');
+            if (show) {
+                loadingEl.classList.add('show');
+            } else {
+                loadingEl.classList.remove('show');
+            }
+        }
+
+        async function selectPlan(plan, planName, price) {
+            const token = localStorage.getItem('token');
+
+            if (!token) {
+                // Redirect to signup if not logged in
+                window.location.href = '/auth?signup=true&plan=' + plan;
+                return;
+            }
+
+            if (plan === 'free') {
+                // Create free subscription
+                showLoading(true);
+                try {
+                    const response = await fetch('/api/subscription/create', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ plan: 'free' })
+                    });
+
+                    const data = await response.json();
+                    showLoading(false);
+
+                    if (data.success) {
+                        showMessage('Free plan activated! Redirecting...', 'success');
+                        setTimeout(() => {
+                            window.location.href = '/dashboard';
+                        }, 2000);
+                    } else {
+                        showMessage('Error: ' + data.error, 'error');
+                    }
+                } catch (error) {
+                    showLoading(false);
+                    showMessage('Error: ' + error.message, 'error');
+                }
+            } else {
+                // For paid plans, create subscription
+                showLoading(true);
+                try {
+                    const response = await fetch('/api/subscription/create', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify({ plan: plan })
+                    });
+
+                    const data = await response.json();
+                    showLoading(false);
+
+                    if (data.success) {
+                        showMessage(`${planName} plan activated! Redirecting...`, 'success');
+                        setTimeout(() => {
+                            window.location.href = '/dashboard';
+                        }, 2000);
+                    } else {
+                        showMessage('Error: ' + data.error, 'error');
+                    }
+                } catch (error) {
+                    showLoading(false);
+                    showMessage('Error: ' + error.message, 'error');
+                }
+            }
+        }
+
+        // Check if user is already subscribed
+        async function checkCurrentSubscription() {
+            const token = localStorage.getItem('token');
+            if (!token) return;
+
+            try {
+                const response = await fetch('/api/subscription', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                if (data.success && data.subscription) {
+                    const currentPlan = data.subscription.plan;
+                    const buttons = document.querySelectorAll('.subscribe-btn');
+
+                    buttons.forEach(btn => {
+                        const planId = btn.getAttribute('onclick').match(/'([^']+)'/)[1];
+                        if (planId === currentPlan) {
+                            btn.textContent = 'Current Plan';
+                            btn.disabled = true;
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('Error checking subscription:', error);
+            }
+        }
+
+        // Check subscription on page load
+        checkCurrentSubscription();
+    </script>
+</body>
+</html>

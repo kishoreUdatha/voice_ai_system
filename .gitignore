@@ -1,0 +1,112 @@
+# Voice AI Database System - Git Ignore File
+
+# Environment Variables (CRITICAL - Never commit!)
+.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+data/*.sqlite
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Uploads and Exports
+uploads/
+exports/
+temp/
+tmp/
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Whisper Model Cache (Large Files)
+*.pt
+models/
+
+# Compiled Python
+*.pyc
+*.pyo
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+
+# Security and Secrets
+secrets/
+*.key
+*.pem
+*.crt
+*.p12
+credentials.json
+service-account.json
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Node modules (if any frontend build tools)
+node_modules/
+npm-debug.log*
+
+# Production Build Artifacts
+*.pid
+*.seed
+*.pid.lock
